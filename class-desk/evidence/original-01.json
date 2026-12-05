@@ -1,0 +1,126 @@
+{
+  "bundle_verify": {
+    "command": "python3 verify.py  (device copy proven byte-identical to the preserved old command)",
+    "ok": true,
+    "raw_stdout": "{\n  \"bundle_id\": \"qianzi-school-1.0.0\",\n  \"endorsements\": [\n    {\n      \"endorsement_id\": \"END-QIANZI-BRANCH-1396\",\n      \"ok\": true,\n      \"path\": \"endorsements/END-QIANZI-BRANCH-1396.json\"\n    }\n  ],\n  \"extra_files_not_in_manifest\": [],\n  \"file_hashes_ok\": true,\n  \"hint\": null,\n  \"key_id\": \"fictional-publisher-ed25519-2026Q4\",\n  \"manifest_signature_ok\": true,\n  \"missing_or_changed\": [],\n  \"ok\": true\n}",
+    "report_verbatim": {
+      "bundle_id": "qianzi-school-1.0.0",
+      "endorsements": [
+        {
+          "endorsement_id": "END-QIANZI-BRANCH-1396",
+          "ok": true,
+          "path": "endorsements/END-QIANZI-BRANCH-1396.json"
+        }
+      ],
+      "extra_files_not_in_manifest": [],
+      "file_hashes_ok": true,
+      "hint": null,
+      "key_id": "fictional-publisher-ed25519-2026Q4",
+      "manifest_signature_ok": true,
+      "missing_or_changed": [],
+      "ok": true
+    },
+    "returncode": 0,
+    "semantics_preserved": "清单签名+文件哈希+背书签名决定 ok；清单外文件（如安装后更新的词表）只列入 extra_files_not_in_manifest，不影响来源校验。"
+  },
+  "checked_at": "2026-12-05T07:50:00+08:00",
+  "current_wordlists": {
+    "command": "./ww wordlists",
+    "files": [
+      {
+        "format": "mojiao-legacy-wordtable/1",
+        "list_id": "school-promised-2026Q4",
+        "path": "wordlists/school-promised-legacy-1.4.0.json",
+        "sha256": "d0ec97845829578ced454272b5677cb7a3bd78f17c5205548cf14f430b35ccd0",
+        "version": "1.4.0"
+      }
+    ],
+    "raw_stdout": "[\n  {\n    \"format\": \"mojiao-legacy-wordtable/1\",\n    \"list_id\": \"school-promised-2026Q4\",\n    \"path\": \"/workspace/dist/qianzi-school-1.0.0/wordlists/school-promised-legacy-1.4.0.json\",\n    \"version\": \"1.4.0\"\n  }\n]",
+    "returncode": 0
+  },
+  "device_id": "original-01",
+  "device_root": "/workspace/dist/qianzi-school-1.0.0",
+  "evidence_id": "DEVCHK-original-01-20261205T0750000800",
+  "key_id": "fictional-class-desk-ed25519-2026Q4",
+  "kind": "class-desk-device-evidence",
+  "legacy_commands": {
+    "commands": [
+      {
+        "byte_identical": true,
+        "device_command": "verify.py",
+        "device_sha256": "d5e32d3f9e74e536ad58715bd2a1c504156804619f55c15b0d0b386d04d86fd3",
+        "preserved_command": "bundle-assets/verify.py",
+        "worktree_sha256": "d5e32d3f9e74e536ad58715bd2a1c504156804619f55c15b0d0b386d04d86fd3"
+      },
+      {
+        "byte_identical": true,
+        "device_command": "ww",
+        "device_sha256": "954fc8db4b1df8154a17b2b39540d8734cddf43dd3957ceef615a487bd108505",
+        "preserved_command": "bundle-assets/ww",
+        "worktree_sha256": "954fc8db4b1df8154a17b2b39540d8734cddf43dd3957ceef615a487bd108505"
+      }
+    ],
+    "commit": "8542f33a1e4777d91421a50acc187f8e3e7b27d3",
+    "note": "该工作树保留旧的验包及查词命令；设备内命令须与其逐字节一致。",
+    "worktree": "/workspace/.worktrees/legacy-commands"
+  },
+  "ok": true,
+  "provenance": {
+    "release_archive": {
+      "path": "/workspace/dist/qianzi-school-1.0.0.tar.gz",
+      "sha256": "9e8a32952dab2b2216061d0caf632e0b060cec56edb1bddfed08eee1b3a326a2"
+    }
+  },
+  "runnable_entrypoint": {
+    "inspection": {
+      "function_source": "def resolve(request: dict[str, Any], dictionaries: DictionarySet) -> dict[str, Any]:\n    code = str(request.get(\"word_id\") or request.get(\"id\") or \"\").strip()\n    if not OLD_WORD_ID.fullmatch(code):\n        return {\n            \"status\": \"contract_error\",\n            \"word_id\": code or None,\n            \"canonical\": None,\n            \"egress_performed\": False,\n            \"error\": \"caller/legacy-wordid-v1 requires a four-digit word_id\",\n        }\n\n    entry = dictionaries.by_legacy_id.get(code)\n    if entry is None:\n        return {\n            \"status\": \"old_id_not_found\",\n            \"word_id\": code,\n            \"canonical\": None,\n            \"egress_performed\": False,\n        }\n\n    source = next(\n        (d for d in dictionaries.dictionaries if any(e.id == entry.id for e in d.entries)),\n        None,\n    )\n    return {\n        \"status\": \"ok\",\n        \"word_id\": code,\n        \"internal_word_id\": entry.id,\n        \"canonical\": entry.canonical,\n        \"query\": entry.query,\n        \"source_list\": source.list_id if source else None,\n        \"dictionary_version\": source.version if source else None,\n        \"egress_performed\": False,\n        \"implementation\": \"native_legacy\",\n    }\n",
+      "function_source_file": "/workspace/dist/qianzi-school-1.0.0/mojiao/native_legacy.py",
+      "function_source_file_relative": "mojiao/native_legacy.py",
+      "function_source_file_sha256": "0b44ad18beb3864a072f40331c16b960c347daffa54b5008d4d5839d96c2ce51",
+      "function_source_sha256": "e39a13ffc3843d9a4020da05622cc3348ab155e5e938092bc1e2c9ba2624d5b3",
+      "module": "mojiao.native_legacy",
+      "module_source_file": "/workspace/dist/qianzi-school-1.0.0/mojiao/native_legacy.py",
+      "module_source_file_relative": "mojiao/native_legacy.py",
+      "module_source_file_sha256": "0b44ad18beb3864a072f40331c16b960c347daffa54b5008d4d5839d96c2ce51",
+      "module_source_text": "\"\"\"Native legacy-word-number implementation for the Qianzi branch.\n\nThis is not a copy of the mainline reviewed resolver.  It is the branch\nmaintainer's own implementation and therefore needs branch-scoped validation\nand a branch-only endorsement.\n\"\"\"\nfrom __future__ import annotations\n\nimport re\nfrom typing import Any\n\nfrom mojiao.dictionary import DictionarySet\n\nOLD_WORD_ID = re.compile(r\"^\\d{4}$\")\n\n\ndef resolve(request: dict[str, Any], dictionaries: DictionarySet) -> dict[str, Any]:\n    code = str(request.get(\"word_id\") or request.get(\"id\") or \"\").strip()\n    if not OLD_WORD_ID.fullmatch(code):\n        return {\n            \"status\": \"contract_error\",\n            \"word_id\": code or None,\n            \"canonical\": None,\n            \"egress_performed\": False,\n            \"error\": \"caller/legacy-wordid-v1 requires a four-digit word_id\",\n        }\n\n    entry = dictionaries.by_legacy_id.get(code)\n    if entry is None:\n        return {\n            \"status\": \"old_id_not_found\",\n            \"word_id\": code,\n            \"canonical\": None,\n            \"egress_performed\": False,\n        }\n\n    source = next(\n        (d for d in dictionaries.dictionaries if any(e.id == entry.id for e in d.entries)),\n        None,\n    )\n    return {\n        \"status\": \"ok\",\n        \"word_id\": code,\n        \"internal_word_id\": entry.id,\n        \"canonical\": entry.canonical,\n        \"query\": entry.query,\n        \"source_list\": source.list_id if source else None,\n        \"dictionary_version\": source.version if source else None,\n        \"egress_performed\": False,\n        \"implementation\": \"native_legacy\",\n    }\n\n\n# Explicit contract name used in review records.\nresolve_code = resolve\n",
+      "ok": true,
+      "qualname": "resolve",
+      "spec": "mojiao.native_legacy:resolve"
+    },
+    "probes": [
+      {
+        "canonical": "安装",
+        "dictionary_version": "1.4.0",
+        "expected_canonical": "安装",
+        "pass": true,
+        "returncode": 0,
+        "source_list": "school-promised-2026Q4",
+        "status": "ok",
+        "word_id": "1001"
+      },
+      {
+        "canonical": "图像",
+        "dictionary_version": "1.4.0",
+        "expected_canonical": "图像",
+        "pass": true,
+        "returncode": 0,
+        "source_list": "school-promised-2026Q4",
+        "status": "ok",
+        "word_id": "1002"
+      },
+      {
+        "canonical": "订正",
+        "dictionary_version": "1.4.0",
+        "expected_canonical": "订正",
+        "pass": true,
+        "returncode": 0,
+        "source_list": "school-promised-2026Q4",
+        "status": "ok",
+        "word_id": "1003"
+      }
+    ],
+    "spec": "mojiao.native_legacy:resolve"
+  },
+  "signature": "QSTzCicC5Jn93ICZTZkGr3LkIEkU1rjcgN4uW1gkf6rjoSaISGYHYSabkBQLc0ZhuncfwfydkgGrJ097205bAg==",
+  "signature_algorithm": "Ed25519"
+}

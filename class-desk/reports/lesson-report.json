@@ -1,0 +1,436 @@
+{
+  "all_checks_pass": true,
+  "checks": {
+    "boundary_w_new_017_contract_error": true,
+    "breakpoint_from_desk_journal": true,
+    "commands_byte_identical": true,
+    "continuation_under_220_possible": true,
+    "continuation_under_legacy_impossible": true,
+    "device_version_query_after_submit": true,
+    "evidence_original_ok": true,
+    "evidence_spare_ok": true,
+    "facts_after_w2": true,
+    "fr_am_02_completed": true,
+    "fr_am_03_completed": true,
+    "journal_chain_ok": true,
+    "manifest_proof_rejected_for_post_install_update": true,
+    "no_device_retains_usage_right": true,
+    "no_start_order_on_revoked_spare": true,
+    "occupation_no_overlap": true,
+    "original_right_revoked_at_swap": true,
+    "planned_1004_not_a_submission": true,
+    "restore_revokes_spare_right": true,
+    "sealed_update_proof_accepted": true,
+    "spare_archive_matches_delivery_receipt": true,
+    "spare_bundle_verify_ok_with_extra_220": true,
+    "spare_occupied_in_turns": true,
+    "student_reschedule_ok": true,
+    "teacher_reschedule_refused": true,
+    "tentative_not_fact_before_confirmation": true,
+    "w2_resume_last_confirmed_1001": true,
+    "w2_resume_next_is_1002": true,
+    "waiting_classes_consistent_strategy": true
+  },
+  "classes": {
+    "FR-AM-01": {
+      "breakpoint": {
+        "class_id": "FR-AM-01",
+        "confirmed_question_ids": [
+          "1001",
+          "1002",
+          "1003"
+        ],
+        "last_confirmed": "1003",
+        "next_question": "1004",
+        "remaining": [
+          "1004"
+        ],
+        "source": "desk-journal-confirmed-submissions"
+      },
+      "class_id": "FR-AM-01",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": null,
+      "closed": false,
+      "device_id": "spare-01",
+      "in_session": false,
+      "note": "plan 是预排；只有 state=confirmed 的提交才是课堂事实。",
+      "plan": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "student_id": "stu-01",
+      "submissions": [
+        {
+          "classroom_fact": true,
+          "device_id": "original-01",
+          "question_id": "1001",
+          "state": "confirmed",
+          "submission_id": "FR-AM-01-SUB-001",
+          "verdict": "correct"
+        },
+        {
+          "classroom_fact": true,
+          "device_id": "original-01",
+          "question_id": "1002",
+          "state": "confirmed",
+          "submission_id": "FR-AM-01-SUB-002",
+          "verdict": "correct"
+        },
+        {
+          "classroom_fact": true,
+          "device_id": "spare-01",
+          "question_id": "1003",
+          "state": "confirmed",
+          "submission_id": "FR-AM-01-SUB-003",
+          "verdict": "correct"
+        }
+      ],
+      "windows": [
+        [
+          "2026-12-05T08:00:00+08:00",
+          "2026-12-05T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T08:35:00+08:00",
+          "2026-12-05T08:50:00+08:00"
+        ],
+        [
+          "2026-12-06T08:00:00+08:00",
+          "2026-12-06T08:10:00+08:00"
+        ]
+      ]
+    },
+    "FR-AM-02": {
+      "breakpoint": {
+        "class_id": "FR-AM-02",
+        "confirmed_question_ids": [
+          "1001",
+          "1002"
+        ],
+        "last_confirmed": "1002",
+        "next_question": null,
+        "remaining": [],
+        "source": "desk-journal-confirmed-submissions"
+      },
+      "class_id": "FR-AM-02",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": "completed",
+      "closed": true,
+      "device_id": "spare-01",
+      "in_session": false,
+      "note": "plan 是预排；只有 state=confirmed 的提交才是课堂事实。",
+      "plan": [
+        "1001",
+        "1002"
+      ],
+      "student_id": "stu-02",
+      "submissions": [
+        {
+          "classroom_fact": true,
+          "device_id": "original-01",
+          "question_id": "1001",
+          "state": "confirmed",
+          "submission_id": "FR-AM-02-SUB-001",
+          "verdict": "correct"
+        },
+        {
+          "classroom_fact": true,
+          "device_id": "spare-01",
+          "question_id": "1002",
+          "state": "confirmed",
+          "submission_id": "FR-AM-02-SUB-002",
+          "verdict": "correct"
+        }
+      ],
+      "windows": [
+        [
+          "2026-12-04T08:00:00+08:00",
+          "2026-12-04T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ]
+      ]
+    },
+    "FR-AM-03": {
+      "breakpoint": {
+        "class_id": "FR-AM-03",
+        "confirmed_question_ids": [
+          "1001",
+          "1002"
+        ],
+        "last_confirmed": "1002",
+        "next_question": null,
+        "remaining": [],
+        "source": "desk-journal-confirmed-submissions"
+      },
+      "class_id": "FR-AM-03",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": "completed",
+      "closed": true,
+      "device_id": "spare-01",
+      "in_session": false,
+      "note": "plan 是预排；只有 state=confirmed 的提交才是课堂事实。",
+      "plan": [
+        "1001",
+        "1002"
+      ],
+      "student_id": "stu-03",
+      "submissions": [
+        {
+          "classroom_fact": true,
+          "device_id": "original-01",
+          "question_id": "1001",
+          "state": "confirmed",
+          "submission_id": "FR-AM-03-SUB-001",
+          "verdict": "correct"
+        },
+        {
+          "classroom_fact": true,
+          "device_id": "spare-01",
+          "question_id": "1002",
+          "state": "confirmed",
+          "submission_id": "FR-AM-03-SUB-002",
+          "verdict": "correct"
+        }
+      ],
+      "windows": [
+        [
+          "2026-12-04T08:20:00+08:00",
+          "2026-12-04T08:30:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ]
+      ]
+    }
+  },
+  "devices": {
+    "original-01": {
+      "bundle_verify_ok": true,
+      "device_id": "original-01",
+      "entrypoint": "mojiao.native_legacy:resolve",
+      "evidence_id": "DEVCHK-original-01-20261205T0750000800",
+      "evidence_valid": true,
+      "extra_files_not_in_manifest": [],
+      "generations": [
+        "legacy-wordtable-1.4.0"
+      ],
+      "installed_wordlists": [
+        {
+          "list_id": "school-promised-2026Q4",
+          "path": "wordlists/school-promised-legacy-1.4.0.json",
+          "sha256": "d0ec97845829578ced454272b5677cb7a3bd78f17c5205548cf14f430b35ccd0",
+          "version": "1.4.0"
+        }
+      ],
+      "occupied_by": null,
+      "original_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "role": "original",
+      "teaching_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "usage_rights": {
+        "XIAN-GE-ROOM-01": "revoked"
+      },
+      "windows": [
+        [
+          "2026-12-04T08:00:00+08:00",
+          "2026-12-04T08:10:00+08:00"
+        ],
+        [
+          "2026-12-04T08:20:00+08:00",
+          "2026-12-04T08:30:00+08:00"
+        ],
+        [
+          "2026-12-05T08:00:00+08:00",
+          "2026-12-05T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T08:12:00+08:00",
+          "2026-12-05T08:14:00+08:00"
+        ]
+      ]
+    },
+    "spare-01": {
+      "bundle_verify_ok": true,
+      "device_id": "spare-01",
+      "entrypoint": "mojiao.native_legacy:resolve",
+      "evidence_id": "DEVCHK-spare-01-20261205T0752000800",
+      "evidence_valid": true,
+      "extra_files_not_in_manifest": [
+        "wordlists/school-promised-modern-2.2.0.json"
+      ],
+      "generations": [
+        "legacy-wordtable-1.4.0",
+        "mojiao-dictionary-2.2.0"
+      ],
+      "installed_wordlists": [
+        {
+          "list_id": "school-promised-2026Q4",
+          "path": "wordlists/school-promised-legacy-1.4.0.json",
+          "sha256": "d0ec97845829578ced454272b5677cb7a3bd78f17c5205548cf14f430b35ccd0",
+          "version": "1.4.0"
+        },
+        {
+          "list_id": "school-promised-2026Q4",
+          "path": "wordlists/school-promised-modern-2.2.0.json",
+          "sha256": "0369626dc29e8e874c723861a7b2701dedb238cbff0147a0a9a2ad46db68a594",
+          "version": "2.2.0"
+        }
+      ],
+      "occupied_by": null,
+      "original_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "role": "spare",
+      "teaching_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "usage_rights": {
+        "XIAN-GE-ROOM-01": "revoked"
+      },
+      "windows": [
+        [
+          "2026-12-05T08:35:00+08:00",
+          "2026-12-05T08:50:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ],
+        [
+          "2026-12-06T08:00:00+08:00",
+          "2026-12-06T08:10:00+08:00"
+        ]
+      ]
+    }
+  },
+  "evidence": {
+    "original-01": {
+      "evidence_id": "DEVCHK-original-01-20261205T0750000800",
+      "ok": true
+    },
+    "spare-01": {
+      "evidence_id": "DEVCHK-spare-01-20261205T0752000800",
+      "ok": true
+    }
+  },
+  "exercise": "class-desk-follow-reading-device-swap",
+  "headline": {
+    "answer_at_swap_moment": "08:37 开始单上的断点是已确认的 1001，故从 1002 接着做；08:13 的歧义答在 08:38 课内确认后才成为课堂事实。",
+    "answer_now": {
+      "class_id": "FR-AM-01",
+      "confirmed_question_ids": [
+        "1001",
+        "1002",
+        "1003"
+      ],
+      "last_confirmed": "1003",
+      "next_question": "1004",
+      "remaining": [
+        "1004"
+      ],
+      "source": "desk-journal-confirmed-submissions"
+    },
+    "facts_source": "课务台账本（已确认提交），不读本机缓存，也不把预排题当作已提交。",
+    "question": "借来的备机验过包签，已经开场的跟读课能从哪一题接着做？"
+  },
+  "journal": {
+    "head": "7e3017573775b4979f142dffd0a9264cf96ad1dad2f3d7dd32c780d702af5c4d",
+    "ok": true,
+    "records": 47
+  },
+  "occupation_timeline": [
+    {
+      "class_id": "FR-AM-02",
+      "close_reason": "window_end",
+      "device_id": "original-01",
+      "occupied_from": "2026-12-04T08:01:00+08:00",
+      "occupied_until": "2026-12-04T08:09:00+08:00",
+      "order_id": "SO-0001"
+    },
+    {
+      "class_id": "FR-AM-03",
+      "close_reason": "window_end",
+      "device_id": "original-01",
+      "occupied_from": "2026-12-04T08:21:00+08:00",
+      "occupied_until": "2026-12-04T08:29:00+08:00",
+      "order_id": "SO-0002"
+    },
+    {
+      "class_id": "FR-AM-01",
+      "close_reason": "window_end",
+      "device_id": "original-01",
+      "occupied_from": "2026-12-05T08:05:00+08:00",
+      "occupied_until": "2026-12-05T08:10:00+08:00",
+      "order_id": "SO-0003"
+    },
+    {
+      "class_id": "FR-AM-01",
+      "close_reason": "window_end",
+      "device_id": "spare-01",
+      "occupied_from": "2026-12-05T08:37:00+08:00",
+      "occupied_until": "2026-12-05T08:48:00+08:00",
+      "order_id": "SO-0004"
+    },
+    {
+      "class_id": "FR-AM-02",
+      "close_reason": "window_end",
+      "device_id": "spare-01",
+      "occupied_from": "2026-12-05T09:02:00+08:00",
+      "occupied_until": "2026-12-05T09:07:00+08:00",
+      "order_id": "SO-0005"
+    },
+    {
+      "class_id": "FR-AM-03",
+      "close_reason": "window_end",
+      "device_id": "spare-01",
+      "occupied_from": "2026-12-05T09:11:00+08:00",
+      "occupied_until": "2026-12-05T09:15:00+08:00",
+      "order_id": "SO-0006"
+    }
+  ],
+  "permission_outcome": {
+    "original-01": "换机续上后即停用（superseded_by_swap_to:spare-01）",
+    "spare-01": "教学来源回到原材料后停用；两台设备对该课室均无有效使用权，继续上课须重新授权。"
+  },
+  "source_experiment": {
+    "conclusion": "同一班在 2.2.0 下能续 1004，在原材料 1.4.0 下不能；W-NEW-017 不在旧词号契约内，更新扩大了可入班的新材料范围但未越契约边界。",
+    "under_original_legacy": {
+      "boundary_probes": {},
+      "can_continue": false,
+      "class_id": "FR-AM-01",
+      "device_id": "spare-01",
+      "remaining": [
+        "1004"
+      ],
+      "results": {
+        "1004": {
+          "canonical": null,
+          "status": "old_id_not_found"
+        }
+      },
+      "teaching_source": "wordlists/school-promised-legacy-1.4.0.json"
+    },
+    "under_signed_update_220": {
+      "boundary_probes": {
+        "W-NEW-017": {
+          "canonical": null,
+          "status": "contract_error"
+        }
+      },
+      "can_continue": true,
+      "class_id": "FR-AM-01",
+      "device_id": "spare-01",
+      "remaining": [
+        "1004"
+      ],
+      "results": {
+        "1004": {
+          "canonical": "预演",
+          "status": "ok"
+        }
+      },
+      "teaching_source": "wordlists/school-promised-modern-2.2.0.json"
+    }
+  }
+}

@@ -88,6 +88,26 @@ python3 -m reviewdesk.cli cabinet serve \
 - `END-QIANZI-BRANCH-1396`：只覆盖千字社原生分支指定提交、旧词号契约和记录的依赖树；不覆盖其他分支，也不自动覆盖未来词表内容。
 - `DELIVERY-XIANGE-1396`：弦歌小学教室的离线覆盖/零接收柜事件验收收据。
 
+## 课务台：借来的备机上，跟读课从哪一题接着做
+
+`classdesk/` 是独立于复核台的课务台：它自己掌班号、设备可用时间、已提交题目和本人改约，状态与账本都放在 `class-desk/` 下，不写复核台账本。
+
+```sh
+python3 -m classdesk.cli demo            # 重建并演练整个上午的换机续课场景
+python3 -m classdesk.cli verify-journal  # 校验课务台账本哈希链
+python3 -m classdesk.cli status --device spare-01   # 交题后查设备和版本
+python3 -m classdesk.cli status --class FR-AM-01    # 查班号断点与已提交题目
+```
+
+演练回答的问题：**借来的备机验过包签，已经开场的跟读课能从哪一题接着做？**
+
+1. **验机据**（`classdesk/devicecheck.py`）：一棵 Git 工作树 `.worktrees/legacy-commands` 固定在首次引入 `bundle-assets/verify.py` 与 `bundle-assets/ww` 的提交上，保留旧的验包及查词命令。对同一个合规设备样件核三项——发布包签认（设备内 `verify.py` 与保留旧命令逐字节一致，其报告原文留存，清单外文件只记 extra 不算失败，是为保存验签原意）、现行词材（安装后更新的 2.2.0 词表及其哈希）、真正能运行的入口（入口模块哈希 + 真实离线查词运行据）。验机据用课务台自己的虚构密钥签封（发布方私钥不在交付材料内，课务台只验签不冒签）。
+2. **断点**：新设备不读本机缓存，断点永远从课务台账本里"已确认"的提交推出；预排题不是已提交。换机前后交而未获课堂确认的答案是"待确认"，只有在课内（开始单有效时）被确认才成为课堂事实、才当场实际评阅。
+3. **换机与权限**：普通换机要求备机验机据有效、该课室使用权在案、时间窗吻合；续上后原机使用权即停用。只改教学来源到另一份已签词材（发布清单覆盖，或签封的独立更新记录）可以比较同一班能否续题；回到原材料仅停用该课室对备机的使用权，不发出实际开始单。
+4. **改约**：只有学生本人能改约自己的班。
+
+机器报告 `class-desk/reports/lesson-report.json`、人读报告 `class-desk/reports/lesson-report.md`；两场对照课（一次从未断的普通课、一次在最后一答附近切换的短课）见 `tests/test_classdesk.py`。
+
 ## 目录
 
 ```text
@@ -98,10 +118,12 @@ contracts/                  调用方约定
 lab/overlays/               两个维护分支和反向演练的覆盖件
 scripts/bootstrap_branches.py
 reviewdesk/                 复核台、账本、签名、探针、模拟柜和编排
+classdesk/                  课务台：验机据、班号/设备/提交/改约、换机续课演练
 bundle-assets/              随包发布的 ww 与 verify.py
 classrooms/                 demo 后生成的虚构教室安装
 dist/                       demo 后生成的交付包
 review-desk/                账本、背书、报告、柜状态和公钥
+class-desk/                 课务台演练后生成的验机据、账本、报告和课务台密钥
 ```
 
 私钥 `review-desk/publisher-ed25519.key.pem` 仅为本地演练生成，已被 `.gitignore` 忽略；这不是真实发布 CA。

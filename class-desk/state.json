@@ -1,0 +1,170 @@
+{
+  "classes": {
+    "FR-AM-01": {
+      "agreements": {
+        "close_in_place": true,
+        "reschedulable": true,
+        "swap_continue": true
+      },
+      "class_id": "FR-AM-01",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": null,
+      "closed": false,
+      "device_id": "spare-01",
+      "kind": "follow-reading",
+      "plan": [
+        "1001",
+        "1002",
+        "1003",
+        "1004"
+      ],
+      "session": null,
+      "student_id": "stu-01",
+      "windows": [
+        [
+          "2026-12-05T08:00:00+08:00",
+          "2026-12-05T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T08:35:00+08:00",
+          "2026-12-05T08:50:00+08:00"
+        ],
+        [
+          "2026-12-06T08:00:00+08:00",
+          "2026-12-06T08:10:00+08:00"
+        ]
+      ]
+    },
+    "FR-AM-02": {
+      "agreements": {
+        "close_in_place": true,
+        "reschedulable": true,
+        "swap_continue": true
+      },
+      "class_id": "FR-AM-02",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": "completed",
+      "closed": true,
+      "device_id": "spare-01",
+      "kind": "follow-reading",
+      "plan": [
+        "1001",
+        "1002"
+      ],
+      "session": null,
+      "student_id": "stu-02",
+      "windows": [
+        [
+          "2026-12-04T08:00:00+08:00",
+          "2026-12-04T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ]
+      ]
+    },
+    "FR-AM-03": {
+      "agreements": {
+        "close_in_place": true,
+        "reschedulable": true,
+        "swap_continue": true
+      },
+      "class_id": "FR-AM-03",
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "close_reason": "completed",
+      "closed": true,
+      "device_id": "spare-01",
+      "kind": "follow-reading",
+      "plan": [
+        "1001",
+        "1002"
+      ],
+      "session": null,
+      "student_id": "stu-03",
+      "windows": [
+        [
+          "2026-12-04T08:20:00+08:00",
+          "2026-12-04T08:30:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ]
+      ]
+    }
+  },
+  "classrooms": {
+    "XIAN-GE-ROOM-01": {
+      "classroom_id": "XIAN-GE-ROOM-01",
+      "display_name": "虚构·弦歌小学一号机房"
+    }
+  },
+  "devices": {
+    "original-01": {
+      "device_id": "original-01",
+      "evidence_id": "DEVCHK-original-01-20261205T0750000800",
+      "evidence_path": "/workspace/class-desk/evidence/original-01.json",
+      "generations": [
+        "legacy-wordtable-1.4.0"
+      ],
+      "occupied_by": null,
+      "original_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "role": "original",
+      "root": "dist/qianzi-school-1.0.0",
+      "teaching_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "usage_rights": {
+        "XIAN-GE-ROOM-01": "revoked"
+      },
+      "windows": [
+        [
+          "2026-12-04T08:00:00+08:00",
+          "2026-12-04T08:10:00+08:00"
+        ],
+        [
+          "2026-12-04T08:20:00+08:00",
+          "2026-12-04T08:30:00+08:00"
+        ],
+        [
+          "2026-12-05T08:00:00+08:00",
+          "2026-12-05T08:10:00+08:00"
+        ],
+        [
+          "2026-12-05T08:12:00+08:00",
+          "2026-12-05T08:14:00+08:00"
+        ]
+      ]
+    },
+    "spare-01": {
+      "device_id": "spare-01",
+      "evidence_id": "DEVCHK-spare-01-20261205T0752000800",
+      "evidence_path": "/workspace/class-desk/evidence/spare-01.json",
+      "generations": [
+        "legacy-wordtable-1.4.0",
+        "mojiao-dictionary-2.2.0"
+      ],
+      "occupied_by": null,
+      "original_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "role": "spare",
+      "root": "classrooms/xian-ge-room-01",
+      "teaching_source": "wordlists/school-promised-legacy-1.4.0.json",
+      "usage_rights": {
+        "XIAN-GE-ROOM-01": "revoked"
+      },
+      "windows": [
+        [
+          "2026-12-05T08:35:00+08:00",
+          "2026-12-05T08:50:00+08:00"
+        ],
+        [
+          "2026-12-05T09:00:00+08:00",
+          "2026-12-05T09:20:00+08:00"
+        ],
+        [
+          "2026-12-06T08:00:00+08:00",
+          "2026-12-06T08:10:00+08:00"
+        ]
+      ]
+    }
+  }
+}
